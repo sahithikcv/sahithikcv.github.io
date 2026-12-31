@@ -54,6 +54,22 @@
             .brand { font-size:16px; }
             .topbar nav button { padding:6px 10px; font-size:14px; }
         }
+        .tiles { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        .pub { display:grid; grid-template-columns:240px minmax(0,1fr); gap:22px; align-items:start; }
+        .teaser { width:100%; aspect-ratio:16/10; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:8px; }
+        .tldr { margin-top:8px; font-size:15px; }
+        .tldr strong { color:var(--warm); margin-right:4px; }
+        .side a.link { color:#7ee8d8; }
+        .more, .link { color:var(--accent); font-weight:600; }
+        .link:hover, .more:hover { text-decoration:underline; }
+        .tiles.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        @media (max-width:600px) { .tiles.two { grid-template-columns:1fr; } }
+        .shelf { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        .photo { aspect-ratio:4/3; border:2px dashed var(--line); border-radius:12px; display:flex; align-items:center; justify-content:center; }
+        .todo { color:var(--warm); font-size:14px; }
+        @media (max-width:1100px) { .pub { grid-template-columns:1fr; } .teaser { max-width:360px; } }
+        @media (max-width:960px) { .tiles { grid-template-columns:1fr; } }
+        @media (max-width:800px) { .shelf { grid-template-columns:1fr; } .topbar .brand { display:none; } .topbar { justify-content:center; } }
     </style>
 </head>
 <body>
@@ -63,6 +79,7 @@
             <button data-page="home" class="active" onclick="showPage('home')">Home</button>
             <button data-page="publications" onclick="showPage('publications')">Research</button>
             <button data-page="cv" onclick="showPage('cv')">CV</button>
+            <button data-page="personal" onclick="showPage('personal')">Personal</button>
         </nav>
     </header>
     <div class="shell">
@@ -70,12 +87,12 @@
         <img src="sahithi.jpeg" alt="Sahithi Kukkala">
         <div>
             <h1>Sahithi Kukkala</h1>
-            <p class="mt-2">AI Research Engineer, Aura AI</p>
-            <p class="text-sm opacity-80">M.S. by Research, <a href="https://www.iiit.ac.in/">CVIT, IIIT Hyderabad</a><br>Advisor: Prof. Ravi Kiran Sarvadevabhatla</p>
+            <p class="mt-2">AI Research Engineer, <a href="https://www.aurait.ai/" target="_blank">Aura AI</a></p>
+            <p class="text-sm opacity-80">M.S. by Research, <a href="https://cvit.iiit.ac.in/" target="_blank">CVIT, IIIT Hyderabad</a> <br>Advisor: <a href="https://ravika.github.io/" target="_blank">Prof. Ravi Kiran Sarvadevabhatla</a></p>
         </div>
         <div class="text-sm">
             <p><i class="fas fa-location-dot mr-2"></i>Hyderabad, India</p>
-            <p class="break-all"><i class="fas fa-envelope mr-2"></i>k.sahithi2002@gmail.com</p>
+            <p class="break-all"><i class="fas fa-envelope mr-2"></i><a href="mailto:k.sahithi2002@gmail.com">k.sahithi2002@gmail.com</a></p>
         </div>
         <div class="flex space-x-4">
             <a href="https://linkedin.com/in/sahithi-kukkala-143a70196" target="_blank" aria-label="LinkedIn" class="social-icon fa-brands fa-linkedin"></a>
@@ -93,22 +110,29 @@
             <section class="mb-12">
                 <div class="section-header">What I'm working on</div>
                 <div class="tiles">
-                    <div class="tile"><i class="fas fa-language"></i>Multilingual document digitisation at Aura AI</div>
+                    <div class="tile"><i class="fas fa-language"></i>Multilingual document digitisation at <a class="link" href="https://www.aurait.ai/" target="_blank">Aura AI</a></div>
                     <div class="tile"><i class="fas fa-magnifying-glass"></i>Predicting when an input is unreadable or a generation is likely to repeat</div>
                     <div class="tile"><i class="fas fa-bolt"></i>Efficient inference for OCR and vision-language models</div>
                 </div>
             </section>
 
             <section class="mb-12">
+                <div class="section-header">Selected Publications</div>
+                <div class="card pub"><img class="teaser" src="teaser_replica.png" alt="REPLICA: An Agentic Framework for Visually Faithful Document Reconstruction figure" loading="lazy"><div><p class="when">Oral</p><h3 class="pub-title">REPLICA: An Agentic Framework for Visually Faithful Document Reconstruction</h3><p class="pub-venue"><a class="link" href="https://icdar2026.org/" target="_blank">ICDAR 2026</a></p></div></div>
+                <div class="card pub"><img class="teaser" src="teaser_indicdlp.png" alt="IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing figure" loading="lazy"><div><p class="when">Oral &middot; Best Student Paper Runner-up</p><h3 class="pub-title">IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing</h3><p class="pub-venue">ICDAR 2025</p></div></div>
+                <button onclick="showPage('publications')" class="more">View all research &rarr;</button>
+            </section>
+
+            <section class="mb-12">
                 <div class="section-header">News</div>
                 <div class="timeline">
-                    <div><p class="when">2026</p><p><strong>REPLICA</strong> presented as an oral at ICDAR 2026.</p></div>
-                    <div><p class="when">2026</p><p>Leading Aura AI's multilingual document digitisation work in the <strong>NCIIPC Startup India AI Grand Challenge</strong>.</p></div>
-                    <div><p class="when">July 2026</p><p>Joined <strong>Aura AI</strong> as AI Research Engineer.</p></div>
-                    <div><p class="when">Dec 2025</p><p>Oral talk on IndicDLP at the Indian Language OCR Workshop, ICVGIP 2025, IIT Mandi.</p></div>
-                    <div><p class="when">2025</p><p><strong>IndicDLP</strong> presented as an oral at ICDAR 2025 and won <strong>Best Student Paper Runner-up</strong>.</p></div>
-                    <div><p class="when">Jan 2025</p><p>Joined <strong>BharatGen</strong> as AI Researcher.</p></div>
-                    <div><p class="when">July 2023</p><p>Joined <strong>CVIT, IIIT Hyderabad</strong> for an M.S. by Research under Prof. Ravi Kiran Sarvadevabhatla.</p></div>
+                    <div><p class="when">August 2026</p><p><strong>REPLICA</strong> presented as an oral at <a class="link" href="https://icdar2026.org/" target="_blank">ICDAR 2026</a>.</p></div>
+                    <div><p class="when">July 2026</p><p>Leading <a class="link" href="https://www.aurait.ai/" target="_blank">Aura AI</a>'s multilingual document digitisation work in the <strong><a class="link" href="https://www.ai-grand-challenge.in/" target="_blank">NCIIPC Startup India AI Grand Challenge</a></strong>.</p></div>
+                    <div><p class="when">July 2026</p><p>Joined <strong><a class="link" href="https://www.aurait.ai/" target="_blank">Aura AI</a></strong> as AI Research Engineer.</p></div>
+                    <div><p class="when">December 2025</p><p>Oral talk on IndicDLP at the Indian Language OCR Workshop, ICVGIP 2025, IIT Mandi.</p></div>
+                    <div><p class="when">September 2025</p><p><strong>IndicDLP</strong> presented as an oral at ICDAR 2025 and won <strong>Best Student Paper Runner-up</strong>.</p></div>
+                    <div><p class="when">January 2025</p><p>Joined <strong><a class="link" href="https://bharatgen.com/" target="_blank">BharatGen</a></strong> as AI Researcher.</p></div>
+                    <div><p class="when">July 2023</p><p>Joined <strong><a class="link" href="https://cvit.iiit.ac.in/" target="_blank">CVIT, IIIT Hyderabad</a></strong> for an M.S. by Research under Prof. Ravi Kiran Sarvadevabhatla.</p></div>
                 </div>
             </section>
         </div>
@@ -130,65 +154,27 @@
             </section>
 
             <div class="section-header">Publications</div>
-
-            <div class="card">
-                <p class="when">M.S. Thesis &middot; 2026</p>
-                <h2 class="pub-title">IndicDLP: A Foundational Dataset for Multi-Lingual and Multi-Domain Document Layout Parsing</h2>
-                <div>IIIT Hyderabad &middot; Advisor: Ravi Kiran Sarvadevabhatla &middot; Co-advisor: Mitesh Khapra</div>
-                <p class="pub-venue mt-2">Introduces the IndicDLP dataset and shows how its layout predictions help REPLICA reconstruct documents as structured HTML.</p>
-            </div>
-
-            <div class="card">
-                <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 px-2 py-0.5 rounded">Oral</span>
-                <h2 class="pub-title mt-2">REPLICA: An Agentic Framework for Visually Faithful Document Reconstruction</h2>
-                <div>R. Raghuveer, Anirudh Srinivasan, Venkata Kesav Venna, S. S. Tallapragada, Aryan Jain, <span class="my-name">Sahithi Kukkala</span>, Ravi Kiran Sarvadevabhatla</div>
-                <div class="pub-venue">International Conference on Document Analysis and Recognition (ICDAR), 2026</div>
-                <div class="pub-links"><a class="btn project" href="https://replica-agents.github.io/" target="_blank">Project Page</a></div>
-            </div>
-            
-            <!-- Publication Entry -->
-            <div class="card flex flex-col md:flex-row gap-6 items-start">
-                <!-- Thumbnail -->
-                <div class="md:w-1/4 w-full flex-shrink-0">
-                    <div class="image-container shadow-sm hover:shadow-md transition">
-                        <img 
-                            src="indicdlp_dataset.png" 
-                            alt="IndicDLP dataset sample" 
-                            class="w-full h-auto block"
-                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-8 text-center text-gray-300\'><i class=\'fas fa-image text-3xl mb-1\'></i><p class=\'text-[10px] font-bold uppercase\'>indicdlp.png</p></div>';"
-                        >
-                    </div>
+            <div class="card pub">
+                <img class="teaser" src="teaser_replica.png" alt="REPLICA: An Agentic Framework for Visually Faithful Document Reconstruction figure" loading="lazy">
+                <div class="min-w-0">
+                    <p class="when">Oral</p>
+                    <h2 class="pub-title">REPLICA: An Agentic Framework for Visually Faithful Document Reconstruction</h2>
+                    <div>R. Raghuveer, Anirudh Srinivasan, Venkata Kesav Venna, S. S. Tallapragada, Aryan Jain, <span class="my-name">Sahithi Kukkala</span>, Ravi Kiran Sarvadevabhatla</div>
+                    <div class="pub-venue"><a class="link" href="https://icdar2026.org/" target="_blank">ICDAR 2026</a></div>
+                    <p class="tldr"><strong>TL;DR</strong> An agentic pipeline that rebuilds multilingual document pages as visually faithful HTML.</p>
+                    <div class="pub-links"><a class="btn" href="https://replica-agents.github.io/static/paper/CameraReady-REPLICA_AGENTS__ICDAR_2026.pdf" target="_blank">Paper</a><a class="btn" href="https://replica-agents.github.io/" target="_blank">Project Page</a><a class="btn" href="https://huggingface.co/datasets/replica-agents/VFDR-BENCH" target="_blank">Dataset</a></div>
+                    
                 </div>
-
-                <!-- Content -->
-                <div class="md:w-3/4">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="text-[10px] font-bold text-green-600 border border-green-200 bg-green-50 px-2 py-0.5 rounded">Oral · Best Student Paper Runner-up</span>
-                    </div>
-                    
+            </div>
+            <div class="card pub">
+                <img class="teaser" src="teaser_indicdlp.png" alt="IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing figure" loading="lazy">
+                <div class="min-w-0">
+                    <p class="when">Oral &middot; Best Student Paper Runner-up</p>
                     <h2 class="pub-title">IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing</h2>
-                    
-                    <div class="pub-authors">
-                        Oikantik Nath, <span class="my-name">Sahithi Kukkala</span>, Mitesh Khapra, Ravi Kiran Sarvadevabhatla
-                    </div>
-                    
-                    <div class="pub-venue">
-                        International Conference on Document Analysis and Recognition (ICDAR), 2025
-                    </div>
-
-                    <div class="pub-links">
-                      <a class="btn paper" href="https://arxiv.org/abs/2512.20236" target="_blank">Paper</a>
-                      <button class="btn abstract" onclick="toggleAbstract()">Abstract</button>
-                      <a class="btn project" href="https://indicdlp.github.io/" target="_blank">Project Page</a>
-                      <button class="btn bibtex" onclick="toggleBibtex()">BibTeX</button>
-                    </div>
-
-                    <!-- Hidden Abstract Section -->
-                    <div id="abstract-container" class="toggle-box hidden">
-                        <strong>Abstract:</strong> Document layout analysis is essential for downstream tasks such as information retrieval, extraction, OCR, and digitization. However, existing large-scale datasets like PubLayNet and DocBank lack fine-grained region labels and multilingual diversity, making them insufficient for representing complex document layouts. In contrast, human-annotated datasets such as M6Doc and D4LA offer richer labels and greater domain diversity, but are too small to train robust models and lack adequate multilingual coverage. This gap is especially pronounced for Indic documents, which encompass diverse scripts yet remain underrepresented in current datasets, further limiting progress in this space. To address these shortcomings, we introduce IndicDLP, a large-scale foundational document layout dataset spanning 11 representative Indic languages alongside English and 12 common document domains. Additionally, we curate UED-mini, a dataset derived from DocLayNet and M6Doc, to enhance pretraining and provide a solid foundation for Indic layout models. Our experiments demonstrate that fine-tuning existing English models on IndicDLP significantly boosts performance, validating its effectiveness. Moreover, models trained on IndicDLP generalize well beyond Indic layouts, making it a valuable resource for document digitization. This work bridges gaps in scale, diversity, and annotation granularity, driving inclusive and efficient document understanding.
-                    </div>
-
-                    <!-- Hidden BibTeX Section -->
+                    <div>Oikantik Nath, <span class="my-name">Sahithi Kukkala</span>, Mitesh Khapra, Ravi Kiran Sarvadevabhatla</div>
+                    <div class="pub-venue">ICDAR 2025</div>
+                    <p class="tldr"><strong>TL;DR</strong> A human-annotated layout dataset covering 11 Indic languages and English across 12 document domains.</p>
+                    <div class="pub-links"><a class="btn" href="https://arxiv.org/abs/2512.20236" target="_blank">Paper</a><a class="btn" href="https://indicdlp.github.io/" target="_blank">Project Page</a><a class="btn" href="https://github.com/IndicDLP/IndicDLP" target="_blank">Code</a><a class="btn" href="https://aikosh.indiaai.gov.in/home/datasets/details/indicdlp.html" target="_blank">Dataset</a><button class="btn" onclick="document.getElementById('bibtex-container').classList.toggle('hidden')">BibTeX</button></div>
                     <div id="bibtex-container" class="toggle-box font-mono text-[11px] hidden relative">
                         <button class="absolute top-2 right-2 text-blue-600 hover:text-blue-800" onclick="copyBib()">Copy</button>
                         <pre id="bibtex" class="whitespace-pre-wrap">
@@ -206,18 +192,28 @@ year="2026",
 publisher="Springer Nature Switzerland",
 address="Cham",
 pages="23--39",
-abstract="Document layout analysis is essential for downstream tasks such as information retrieval, extraction, OCR, and digitization. However, existing large-scale datasets like PubLayNet and DocBank lack fine-grained region labels and multilingual diversity, making them insufficient for representing complex document layouts. Human-annotated datasets such as {\$}{\$}M^{\{}6{\}}Doc{\$}{\$}M6Doc and {\$}{\$}{\backslash}text {\{}D{\}}^{\{}4{\}}{\backslash}text {\{}LA{\}}{\$}{\$}D4LA offer richer labels and greater domain diversity, but are too small to train robust models and lack adequate multilingual coverage. This gap is especially pronounced for Indic documents, which encompass diverse scripts yet remain underrepresented in current datasets, further limiting progress in this space. To address these shortcomings, we introduce IndicDLP, a large-scale foundational document layout dataset spanning 11 representative Indic languages alongside English and 12 common document domains. Additionally, we curate UED-mini, a dataset derived from DocLayNet and {\$}{\$}M^{\{}6{\}}Doc{\$}{\$}M6Doc, to enhance pretraining and provide a solid foundation for Indic layout models. Our experiments demonstrate that fine-tuning existing English models on IndicDLP significantly boosts performance, validating its effectiveness. Moreover, models trained on IndicDLP generalize well beyond Indic layouts, making it a valuable resource for document digitization. This work bridges gaps in scale, diversity, and annotation granularity, driving inclusive and efficient document understanding.",
 isbn="978-3-032-04614-7"
 }
-          
 </pre>
                     </div>
+                </div>
+            </div>
+            <div class="card pub">
+                <img class="teaser" src="teaser_thesis.png" alt="IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing figure" loading="lazy">
+                <div class="min-w-0">
+                    <p class="when">M.S. Thesis</p>
+                    <h2 class="pub-title">IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing</h2>
+                    <div><span class="my-name">Sahithi Kukkala</span> &middot; Advisor: Ravi Kiran Sarvadevabhatla &middot; Co-advisor: Mitesh Khapra</div>
+                    <div class="pub-venue"><a class="link" href="https://www.iiit.ac.in/" target="_blank">IIIT Hyderabad</a>, 2026</div>
+                    <p class="tldr"><strong>TL;DR</strong> Introduces IndicDLP and shows how its layout predictions help REPLICA reconstruct documents as structured HTML.</p>
+                    <div class="pub-links"></div>
+                    
                 </div>
             </div>
 
             <!-- Footer News -->
             <div class="text-sm text-gray-500 text-center border-t border-gray-100 pt-10">
-                <p>For more research updates, follow me on <a href="https://github.com/sahithikcv" class="text-blue-600 hover:underline">GitHub</a> or <a href="https://scholar.google.com/citations?user=IQk3_J4AAAAJ&amp;hl=en" class="text-blue-600 hover:underline">Google Scholar</a>.</p>
+                <p>For more research updates, follow me on <a href="https://github.com/sahithikcv" class="link">GitHub</a> or <a href="https://scholar.google.com/citations?user=IQk3_J4AAAAJ&amp;hl=en" class="link">Google Scholar</a>.</p>
             </div>
         </div>
 
@@ -228,21 +224,21 @@ isbn="978-3-032-04614-7"
                 <div class="section-header">Experience</div>
                 <div class="timeline">
                     <div>
-                        <p class="when">July 2026 - present</p><p class="font-bold">AI Research Engineer, Aura AI</p>
+                        <p class="when">July 2026 - present</p><p class="font-bold">AI Research Engineer, <a class="link" href="https://www.aurait.ai/" target="_blank">Aura AI</a></p>
                         <ul class="list-disc pl-5 text-[15px] space-y-1">
-                            <li>Lead technical development of a multilingual document digitisation system for the NCIIPC Startup India AI Grand Challenge.</li>
+                            <li>Lead technical development of a multilingual document digitisation system for the <a class="link" href="https://www.ai-grand-challenge.in/" target="_blank">NCIIPC Startup India AI Grand Challenge</a>.</li>
                             <li>Work on adaptive inference for OCR and vision-language models, and on predicting unreadable inputs and repetitive generation.</li>
                         </ul>
                     </div>
                     <div>
-                        <p class="when">Jan - July 2025</p><p class="font-bold">AI Researcher, BharatGen</p>
+                        <p class="when">Jan - July 2025</p><p class="font-bold">AI Researcher, <a class="link" href="https://bharatgen.com/" target="_blank">BharatGen</a></p>
                         <ul class="list-disc pl-5 text-[15px] space-y-1">
                             <li>Built a vLLM inference layer that processed 600K+ pages with 1.3x higher throughput than the baseline.</li>
                             <li>Built a PDF-to-HTML reconstruction pipeline and a layout-aware model router for complex tables.</li>
                         </ul>
                     </div>
                     <div>
-                        <p class="when">July 2023 - 2026</p><p class="font-bold">Graduate Researcher, CVIT, IIIT Hyderabad</p>
+                        <p class="when">July 2023 - 2026</p><p class="font-bold">Graduate Researcher, <a class="link" href="https://cvit.iiit.ac.in/" target="_blank">CVIT, IIIT Hyderabad</a></p>
                         <ul class="list-disc pl-5 text-[15px] space-y-1">
                             <li>Contributed to IndicDLP: 121K+ images and 1.85M region annotations across 42 classes, 12 domains and 12 languages.</li>
                             <li>Benchmarked layout parsing models (YOLO, RoDLA, DINO) and built a SAM / Hi-SAM annotation refinement pipeline.</li>
@@ -253,10 +249,19 @@ isbn="978-3-032-04614-7"
             </section>
 
             <section class="mb-12">
+                <div class="section-header">Honors, Awards &amp; Talks</div>
+                <div class="timeline">
+                    <div><p class="when">September 2025</p><p><strong>Best Student Paper Runner-up</strong>, ICDAR 2025, for IndicDLP.</p></div>
+                    <div><p class="when">December 2025</p><p><strong>Oral talk</strong> on IndicDLP, Indian Language OCR Workshop, ICVGIP 2025, IIT Mandi.</p></div>
+                    <div><p class="when">July 2026</p><p><strong>Technical lead</strong> for <a class="link" href="https://www.aurait.ai/" target="_blank">Aura AI</a>'s entry in the <a class="link" href="https://www.ai-grand-challenge.in/" target="_blank">NCIIPC Startup India AI Grand Challenge</a>.</p></div>
+                </div>
+            </section>
+
+            <section class="mb-12">
                 <div class="section-header">Education</div>
                 <div class="space-y-2 text-gray-700">
-                    <p><strong>M.S. by Research, ECE</strong>, IIIT Hyderabad (2023 - 2026)</p>
-                    <p><strong>B.Tech., ECE</strong>, IIT (ISM) Dhanbad (2019 - 2023)</p>
+                    <p><strong>M.S. by Research, ECE</strong>, <a class="link" href="https://www.iiit.ac.in/" target="_blank">IIIT Hyderabad</a> (2023 - 2026)</p>
+                    <p><strong>B.Tech., ECE</strong>, <a class="link" href="https://www.iitism.ac.in/" target="_blank">IIT (ISM) Dhanbad</a> (2019 - 2023)</p>
                 </div>
             </section>
 
@@ -266,7 +271,21 @@ isbn="978-3-032-04614-7"
                     <p><strong>Methods:</strong> multimodal learning, computer vision, OCR, RAG, weak supervision, benchmarking</p>
                     <p><strong>Frameworks:</strong> Python, C++, PyTorch, Transformers, OpenCV</p>
                     <p><strong>Systems:</strong> vLLM, TensorRT, Docker, Linux, NVIDIA DALI</p>
-                    <p><strong>Service:</strong> Organizer, CVIT Summer School, IIIT Hyderabad (2026)</p>
+                    <p><strong>Service:</strong> Organizer, CVIT Summer School, <a class="link" href="https://www.iiit.ac.in/" target="_blank">IIIT Hyderabad</a> (2026)</p>
+                </div>
+            </section>
+        </div>
+
+            <!-- PAGE 4: PERSONAL -->
+        <div id="page-personal" class="hidden">
+            <h2 class="hero">Outside papers and GPU queues, here's what keeps me <em>curious</em>.</h2>
+            <section class="mb-12">
+                <div class="section-header">Things I enjoy</div>
+                <div class="tiles two">
+                    <div class="tile"><i class="fas fa-book-open"></i><strong>Reading fantasy</strong><p>Percy Jackson is my favourite book series, and I love the show too.</p></div>
+                    <div class="tile"><i class="fas fa-headphones"></i><strong>Music</strong><p>I'm a Taylor Swift fan, and music is how I unwind.</p></div>
+                    <div class="tile"><i class="fas fa-gamepad"></i><strong>Gaming</strong><p>Just one game for me: Mobile Legends.</p></div>
+                    <div class="tile"><i class="fas fa-person-swimming"></i><strong>Swimming</strong><p>Currently learning to swim.</p></div>
                 </div>
             </section>
         </div>
@@ -282,6 +301,7 @@ isbn="978-3-032-04614-7"
             document.getElementById('page-home').classList.add('hidden');
             document.getElementById('page-publications').classList.add('hidden');
             document.getElementById('page-cv').classList.add('hidden');
+            document.getElementById('page-personal').classList.add('hidden');
             document.getElementById('page-' + pageId).classList.remove('hidden');
             history.replaceState(null, '', pageId === 'home' ? location.pathname : '#' + (pageId === 'publications' ? 'research' : pageId));
             document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
@@ -311,6 +331,7 @@ isbn="978-3-032-04614-7"
             const hash = window.location.hash.replace('#', '');
             if (hash === 'research' || hash === 'publications') showPage('publications');
             if (hash === 'cv') showPage('cv');
+            if (hash === 'personal') showPage('personal');
         });
     </script>
 
