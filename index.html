@@ -143,14 +143,17 @@
             <section class="mb-12">
                 <div class="section-header">Research Interests</div>
                 <div class="text-[16px] leading-relaxed text-gray-700 space-y-4">
-                    <p>I work on <strong>multilingual and multimodal document intelligence</strong>: how models read, ground and reconstruct complex pages, and how we can tell when their output is not supported by what is on the page.</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Vision-language models for structured visual reasoning</li>
-                        <li>Reliability and hallucination mitigation in generative document parsing</li>
-                        <li>Weakly supervised region-level learning and representation transfer</li>
-                        <li>Efficient multi-model inference for large document workloads</li>
-                    </ul>
+                    <p>I study the <strong>reliability of multimodal systems through document understanding</strong>. I am interested in how models interpret mixed visual and textual structure, how errors in perception carry into later reasoning, and how a system can recognise uncertainty and avoid unsupported answers.</p>
+                    <p>Questions I am working towards: when a model fails, is the cause perception, structure or reasoning? Can it show what on the page supports its answer? When should it re-read, verify or abstain?</p>
+                    <p class="text-gray-500 text-[15px]">Also: multilingual learning, robust evaluation and efficient inference for document intelligence.</p>
                 </div>
+            </section>
+
+            <section class="mb-12">
+                <div class="section-header">Research Projects</div>
+                <div class="card"><p class="when">Reliability &middot; Aura AI</p><h3 class="pub-title">Knowing when document models fail</h3><ul class="list-disc pl-5 space-y-1 text-[15px]"><li>Trained a visibility check that flags blurred or poorly lit regions before a vision-language model reads them.</li><li>Studied token probabilities to detect hallucinated output, and handled repetition errors separately.</li><li>Redesigned inference with per-crop queuing, dynamic concurrency and adaptive token limits.</li></ul></div>
+                <div class="card"><p class="when">Data and evaluation &middot; CVIT</p><h3 class="pub-title">Beyond the IndicDLP paper</h3><ul class="list-disc pl-5 space-y-1 text-[15px]"><li>Found that conflicting label definitions can make more pretraining data hurt: with YOLOv10x, a 75K-page harmonised set reached 57.7 mAP@50:95 on IndicDLP, a 785K-page collection 53.9, and training from scratch 55.8.</li><li>Tightened bounding boxes with Hi-SAM text masks, in both training and test data of an extended 200K-page set: mAP@50:95 rose from 53.4 to 60.1.</li></ul></div>
+                <div class="card"><p class="when">Reconstruction &middot; BharatGen</p><h3 class="pub-title">My part in REPLICA</h3><ul class="list-disc pl-5 space-y-1 text-[15px]"><li>Contributed to multi-level localisation, which preserves the position and grouping of page elements.</li><li>Built a layout-aware router that sends complex tables to larger models.</li></ul></div>
             </section>
 
             <div class="section-header">Publications</div>
@@ -172,7 +175,7 @@
                     <p class="when">Oral &middot; Best Student Paper Runner-up</p>
                     <h2 class="pub-title">IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing</h2>
                     <div>Oikantik Nath, <span class="my-name">Sahithi Kukkala</span>, Mitesh Khapra, Ravi Kiran Sarvadevabhatla</div>
-                    <div class="pub-venue">ICDAR 2025</div>
+                    <div class="pub-venue">ICDAR 2025 (proceedings published by Springer, 2026)</div>
                     <p class="tldr"><strong>TL;DR</strong> A human-annotated layout dataset covering 11 Indic languages and English across 12 document domains.</p>
                     <div class="pub-links"><a class="btn" href="https://arxiv.org/abs/2512.20236" target="_blank">Paper</a><a class="btn" href="https://indicdlp.github.io/" target="_blank">Project Page</a><a class="btn" href="https://github.com/IndicDLP/IndicDLP" target="_blank">Code</a><a class="btn" href="https://aikosh.indiaai.gov.in/home/datasets/details/indicdlp.html" target="_blank">Dataset</a><button class="btn" onclick="document.getElementById('bibtex-container').classList.toggle('hidden')">BibTeX</button></div>
                     <div id="bibtex-container" class="toggle-box font-mono text-[11px] hidden relative">
