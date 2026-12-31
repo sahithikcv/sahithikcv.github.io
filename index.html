@@ -12,14 +12,11 @@
         :root { --ink:#17202a; --muted:#5d6876; --accent:#0f766e; --warm:#e4572e; --paper:#faf7f2; --line:#e8e1d6; --side:#102a2c; }
         body { font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink); }
         .hidden { display:none; }
-        .shell { display:grid; grid-template-columns:300px minmax(0,1fr); min-height:100vh; }
-        .side { background:var(--side); color:#d9e7e5; padding:36px 28px; position:sticky; top:0; height:100vh; overflow-y:auto; display:flex; flex-direction:column; gap:18px; }
+        .shell { display:grid; grid-template-columns:300px minmax(0,1fr); min-height:calc(100vh - 60px); }
+        .side { background:var(--side); color:#d9e7e5; padding:36px 28px; position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto; display:flex; flex-direction:column; gap:18px; }
         .side img { width:132px; height:132px; border-radius:50%; object-fit:cover; object-position:top; border:4px solid #2dd4bf; }
         .side h1 { font-family:'Fraunces',serif; font-size:30px; font-weight:700; color:#fff; line-height:1.15; }
         .side a:not(.social-icon) { color:#7ee8d8; }
-        .side nav { display:flex; flex-direction:column; gap:4px; }
-        .side nav button { text-align:left; padding:8px 14px; border-radius:8px; font-weight:600; color:#d9e7e5; }
-        .side nav button:hover, .side nav button.active { background:#2dd4bf; color:var(--side); }
         .social-icon { font-size:22px; color:#d9e7e5; }
         .social-icon:hover { color:#2dd4bf; }
         .content { padding:56px 6vw 40px; max-width:980px; width:100%; }
@@ -45,12 +42,29 @@
         @media (max-width:800px) {
             .shell { display:block; }
             .side { position:static; height:auto; padding:24px; }
-            .side nav { flex-direction:row; }
-            .content { padding:32px 20px; }
+                .content { padding:32px 20px; }
+        }
+        .topbar { position:sticky; top:0; z-index:10; height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 28px; background:var(--side); border-bottom:3px solid #2dd4bf; color:#d9e7e5; }
+        .brand { font-family:'Fraunces',serif; font-size:20px; font-weight:700; color:#fff; white-space:nowrap; }
+        .topbar nav { display:flex; gap:4px; }
+        .topbar nav button { padding:7px 16px; border-radius:999px; font-weight:600; }
+        .topbar nav button:hover, .topbar nav button.active { background:#2dd4bf; color:var(--side); }
+        @media (max-width:800px) {
+            .topbar { padding:0 14px; }
+            .brand { font-size:16px; }
+            .topbar nav button { padding:6px 10px; font-size:14px; }
         }
     </style>
 </head>
 <body>
+    <header class="topbar">
+        <button class="brand" onclick="showPage('home')">Sahithi Kukkala</button>
+        <nav>
+            <button data-page="home" class="active" onclick="showPage('home')">Home</button>
+            <button data-page="publications" onclick="showPage('publications')">Research</button>
+            <button data-page="cv" onclick="showPage('cv')">CV</button>
+        </nav>
+    </header>
     <div class="shell">
     <aside class="side">
         <img src="sahithi.jpeg" alt="Sahithi Kukkala">
@@ -59,11 +73,6 @@
             <p class="mt-2">AI Research Engineer, Aura AI</p>
             <p class="text-sm opacity-80">M.S. by Research, <a href="https://www.iiit.ac.in/">CVIT, IIIT Hyderabad</a><br>Advisor: Prof. Ravi Kiran Sarvadevabhatla</p>
         </div>
-        <nav>
-            <button data-page="home" class="active" onclick="showPage('home')">Home</button>
-            <button data-page="publications" onclick="showPage('publications')">Research</button>
-            <button data-page="cv" onclick="showPage('cv')">CV</button>
-        </nav>
         <div class="text-sm">
             <p><i class="fas fa-location-dot mr-2"></i>Hyderabad, India</p>
             <p class="break-all"><i class="fas fa-envelope mr-2"></i>k.sahithi2002@gmail.com</p>
@@ -275,7 +284,7 @@ isbn="978-3-032-04614-7"
             document.getElementById('page-cv').classList.add('hidden');
             document.getElementById('page-' + pageId).classList.remove('hidden');
             history.replaceState(null, '', pageId === 'home' ? location.pathname : '#' + (pageId === 'publications' ? 'research' : pageId));
-            document.querySelectorAll('.side nav button').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+            document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
             window.scrollTo(0,0);
         }
 
