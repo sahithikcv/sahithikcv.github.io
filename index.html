@@ -78,7 +78,8 @@
     <nav class="border-b border-gray-200 bg-[#f8f8f8] mb-6">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center space-x-8">
             <button onclick="showPage('home')" class="nav-brand">Sahithi Kukkala</button>
-            <button onclick="showPage('publications')" class="nav-link-custom hover:underline">Publications</button>
+            <button onclick="showPage('publications')" class="nav-link-custom hover:underline">Research</button>
+            <button onclick="showPage('cv')" class="nav-link-custom hover:underline">CV</button>
         </div>
     </nav>
 
@@ -122,18 +123,20 @@
                 </div>
             </div>
 
-            <!-- Research Interests -->
             <section class="mb-12">
-                <div class="section-header">Research Interests</div>
                 <div class="text-[16px] leading-relaxed text-gray-700 space-y-4">
-                    <p>I work on <strong>multilingual and multimodal document intelligence</strong>: how models read, ground and reconstruct complex pages, and how we can tell when their output is not supported by what is on the page.</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>Vision-language models for structured visual reasoning</li>
-                        <li>Reliability and hallucination mitigation in generative document parsing</li>
-                        <li>Weakly supervised region-level learning and representation transfer</li>
-                        <li>Efficient multi-model inference for large document workloads</li>
-                    </ul>
+                    <p>Hi, I'm Sahithi. I study how models read complex documents, and how we can tell when what they produce is not supported by what is on the page.</p>
                 </div>
+            </section>
+
+            <section class="mb-12">
+                <div class="section-header">What I'm working on</div>
+                <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                    <li>Multilingual document digitisation at Aura AI</li>
+                    <li>Predicting when an input is unreadable or a generation is likely to repeat</li>
+                    <li>Efficient inference for OCR and vision-language models</li>
+                </ul>
+                <p class="mt-3"><button onclick="showPage('publications')" class="text-blue-700 hover:underline">See my research &rarr;</button></p>
             </section>
 
             <section class="mb-12">
@@ -160,55 +163,24 @@
                 </div>
             </section>
 
-            <section class="mb-12">
-                <div class="section-header">Experience</div>
-                <div class="space-y-6 text-gray-700">
-                    <div>
-                        <p class="font-bold">AI Research Engineer, Aura AI <span class="font-normal text-gray-500">(July 2026 - present)</span></p>
-                        <ul class="list-disc pl-5 text-[15px] space-y-1">
-                            <li>Lead technical development of a multilingual document digitisation system for the NCIIPC Startup India AI Grand Challenge.</li>
-                            <li>Work on adaptive inference for OCR and vision-language models, and on predicting unreadable inputs and repetitive generation.</li>
-                        </ul>
                     </div>
-                    <div>
-                        <p class="font-bold">AI Researcher, BharatGen <span class="font-normal text-gray-500">(Jan - July 2025)</span></p>
-                        <ul class="list-disc pl-5 text-[15px] space-y-1">
-                            <li>Built a vLLM inference layer that processed 600K+ pages with 1.3x higher throughput than the baseline.</li>
-                            <li>Built a PDF-to-HTML reconstruction pipeline and a layout-aware model router for complex tables.</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="font-bold">Graduate Researcher, CVIT, IIIT Hyderabad <span class="font-normal text-gray-500">(July 2023 - 2026)</span></p>
-                        <ul class="list-disc pl-5 text-[15px] space-y-1">
-                            <li>Contributed to IndicDLP: 121K+ images and 1.85M region annotations across 42 classes, 12 domains and 12 languages.</li>
-                            <li>Benchmarked layout parsing models (YOLO, RoDLA, DINO) and built a SAM / Hi-SAM annotation refinement pipeline.</li>
-                            <li>Contributed to REPLICA, an agentic framework for visually faithful document reconstruction.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-12">
-                <div class="section-header">Education</div>
-                <div class="space-y-2 text-gray-700">
-                    <p><strong>M.S. by Research, ECE</strong>, IIIT Hyderabad (2023 - 2026)</p>
-                    <p><strong>B.Tech., ECE</strong>, IIT (ISM) Dhanbad (2019 - 2023)</p>
-                </div>
-            </section>
-
-            <section class="mb-12">
-                <div class="section-header">Skills &amp; Service</div>
-                <div class="text-[15px] space-y-1 text-gray-700">
-                    <p><strong>Methods:</strong> multimodal learning, computer vision, OCR, RAG, weak supervision, benchmarking</p>
-                    <p><strong>Frameworks:</strong> Python, C++, PyTorch, Transformers, OpenCV</p>
-                    <p><strong>Systems:</strong> vLLM, TensorRT, Docker, Linux, NVIDIA DALI</p>
-                    <p><strong>Service:</strong> Organizer, CVIT Summer School, IIIT Hyderabad (2026)</p>
-                </div>
-            </section>
-        </div>
 
         <!-- PAGE 2: PUBLICATIONS -->
         <div id="page-publications" class="hidden">
+            <!-- Research Interests -->
+            <section class="mb-12">
+                <div class="section-header">Research Interests</div>
+                <div class="text-[16px] leading-relaxed text-gray-700 space-y-4">
+                    <p>I work on <strong>multilingual and multimodal document intelligence</strong>: how models read, ground and reconstruct complex pages, and how we can tell when their output is not supported by what is on the page.</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Vision-language models for structured visual reasoning</li>
+                        <li>Reliability and hallucination mitigation in generative document parsing</li>
+                        <li>Weakly supervised region-level learning and representation transfer</li>
+                        <li>Efficient multi-model inference for large document workloads</li>
+                    </ul>
+                </div>
+            </section>
+
             <div class="section-header">Publications</div>
 
             <div class="mb-10">
@@ -294,6 +266,56 @@ isbn="978-3-032-04614-7"
             </div>
         </div>
 
+        <!-- PAGE 3: CV -->
+        <div id="page-cv" class="hidden">
+            <p class="mb-8"><a href="Sahithi_Kukkala_CV.pdf" target="_blank" class="inline-block bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-md">Download CV (PDF)</a></p>
+            <section class="mb-12">
+                <div class="section-header">Experience</div>
+                <div class="space-y-6 text-gray-700">
+                    <div>
+                        <p class="font-bold">AI Research Engineer, Aura AI <span class="font-normal text-gray-500">(July 2026 - present)</span></p>
+                        <ul class="list-disc pl-5 text-[15px] space-y-1">
+                            <li>Lead technical development of a multilingual document digitisation system for the NCIIPC Startup India AI Grand Challenge.</li>
+                            <li>Work on adaptive inference for OCR and vision-language models, and on predicting unreadable inputs and repetitive generation.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-bold">AI Researcher, BharatGen <span class="font-normal text-gray-500">(Jan - July 2025)</span></p>
+                        <ul class="list-disc pl-5 text-[15px] space-y-1">
+                            <li>Built a vLLM inference layer that processed 600K+ pages with 1.3x higher throughput than the baseline.</li>
+                            <li>Built a PDF-to-HTML reconstruction pipeline and a layout-aware model router for complex tables.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-bold">Graduate Researcher, CVIT, IIIT Hyderabad <span class="font-normal text-gray-500">(July 2023 - 2026)</span></p>
+                        <ul class="list-disc pl-5 text-[15px] space-y-1">
+                            <li>Contributed to IndicDLP: 121K+ images and 1.85M region annotations across 42 classes, 12 domains and 12 languages.</li>
+                            <li>Benchmarked layout parsing models (YOLO, RoDLA, DINO) and built a SAM / Hi-SAM annotation refinement pipeline.</li>
+                            <li>Contributed to REPLICA, an agentic framework for visually faithful document reconstruction.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <div class="section-header">Education</div>
+                <div class="space-y-2 text-gray-700">
+                    <p><strong>M.S. by Research, ECE</strong>, IIIT Hyderabad (2023 - 2026)</p>
+                    <p><strong>B.Tech., ECE</strong>, IIT (ISM) Dhanbad (2019 - 2023)</p>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <div class="section-header">Skills &amp; Service</div>
+                <div class="text-[15px] space-y-1 text-gray-700">
+                    <p><strong>Methods:</strong> multimodal learning, computer vision, OCR, RAG, weak supervision, benchmarking</p>
+                    <p><strong>Frameworks:</strong> Python, C++, PyTorch, Transformers, OpenCV</p>
+                    <p><strong>Systems:</strong> vLLM, TensorRT, Docker, Linux, NVIDIA DALI</p>
+                    <p><strong>Service:</strong> Organizer, CVIT Summer School, IIIT Hyderabad (2026)</p>
+                </div>
+            </section>
+        </div>
+
     </main>
 
     <footer class="max-w-6xl mx-auto px-4 py-10 border-t border-gray-100 mt-20">
@@ -306,7 +328,9 @@ isbn="978-3-032-04614-7"
         function showPage(pageId) {
             document.getElementById('page-home').classList.add('hidden');
             document.getElementById('page-publications').classList.add('hidden');
+            document.getElementById('page-cv').classList.add('hidden');
             document.getElementById('page-' + pageId).classList.remove('hidden');
+            history.replaceState(null, '', pageId === 'home' ? location.pathname : '#' + (pageId === 'publications' ? 'research' : pageId));
             window.scrollTo(0,0);
         }
 
@@ -331,7 +355,8 @@ isbn="978-3-032-04614-7"
 
         window.addEventListener('load', () => {
             const hash = window.location.hash.replace('#', '');
-            if (hash === 'publications') showPage('publications');
+            if (hash === 'research' || hash === 'publications') showPage('publications');
+            if (hash === 'cv') showPage('cv');
         });
     </script>
 
