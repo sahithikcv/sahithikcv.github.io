@@ -52,7 +52,7 @@
         @media (max-width:800px) {
             .topbar { padding:0 14px; }
             .brand { font-size:16px; }
-            .topbar nav button { padding:6px 10px; font-size:14px; }
+            .topbar nav button { padding:6px 8px; font-size:13px; }
         }
         .tiles { grid-template-columns:repeat(3,minmax(0,1fr)); }
         .pub { display:grid; grid-template-columns:240px minmax(0,1fr); gap:22px; align-items:start; }
@@ -79,6 +79,7 @@
             <button data-page="home" class="active" onclick="showPage('home')">Home</button>
             <button data-page="publications" onclick="showPage('publications')">Research</button>
             <button data-page="cv" onclick="showPage('cv')">CV</button>
+            <button data-page="notes" onclick="showPage('notes')">Notes</button>
             <button data-page="personal" onclick="showPage('personal')">Personal</button>
         </nav>
     </header>
@@ -279,7 +280,22 @@ isbn="978-3-032-04614-7"
             </section>
         </div>
 
-            <!-- PAGE 4: PERSONAL -->
+            <!-- PAGE 5: NOTES -->
+        <div id="page-notes" class="hidden">
+            <p class="when"><i class="fas fa-person-digging mr-1"></i>Under construction</p>
+            <h2 class="hero">Research notes on <em>document intelligence</em>.</h2>
+            <p class="lead">What I have read, built and learned while working on document understanding. I am writing these one at a time.</p>
+            <div class="tiles two">
+                    <div class="tile"><i class="fas fa-table-cells-large"></i><strong>Layout datasets and models</strong><p>PubLayNet, DocLayNet, D4LA, M6Doc and IndicDLP: what differs and where the gaps are.</p><p class="when mt-2">Coming soon</p></div>
+                    <div class="tile"><i class="fas fa-diagram-project"></i><strong>Extraction pipelines</strong><p>From layout detection to OCR, reading order, tables and vision-language models.</p><p class="when mt-2">Coming soon</p></div>
+                    <div class="tile"><i class="fas fa-ruler-combined"></i><strong>Evaluation beyond mAP</strong><p>What the usual metrics hide, and how to look closer.</p><p class="when mt-2">Coming soon</p></div>
+                    <div class="tile"><i class="fas fa-route"></i><strong>My research journey</strong><p>How one question led to the next.</p><p class="when mt-2">Coming soon</p></div>
+                    <div class="tile"><i class="fas fa-book"></i><strong>Reading list</strong><p>Foundational and recent papers, with why each one matters.</p><p class="when mt-2">Coming soon</p></div>
+                    <div class="tile"><i class="fas fa-circle-question"></i><strong>Open questions</strong><p>Things I have not figured out yet.</p><p class="when mt-2">Coming soon</p></div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: PERSONAL -->
         <div id="page-personal" class="hidden">
             <h2 class="hero">Outside papers and GPU queues, here's what keeps me <em>curious</em>.</h2>
             <section class="mb-12">
@@ -305,6 +321,7 @@ isbn="978-3-032-04614-7"
             document.getElementById('page-publications').classList.add('hidden');
             document.getElementById('page-cv').classList.add('hidden');
             document.getElementById('page-personal').classList.add('hidden');
+            document.getElementById('page-notes').classList.add('hidden');
             document.getElementById('page-' + pageId).classList.remove('hidden');
             history.replaceState(null, '', pageId === 'home' ? location.pathname : '#' + (pageId === 'publications' ? 'research' : pageId));
             document.querySelectorAll('.topbar nav button').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
@@ -335,6 +352,7 @@ isbn="978-3-032-04614-7"
             if (hash === 'research' || hash === 'publications') showPage('publications');
             if (hash === 'cv') showPage('cv');
             if (hash === 'personal') showPage('personal');
+            if (hash === 'notes') showPage('notes');
         });
     </script>
 
